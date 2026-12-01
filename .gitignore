@@ -35,7 +35,8 @@ cache/
 *.dblite
 *.pdb
 *.lib
-bin
+bin/*
+!bin/*.gdextension
 *.config
 *.creator
 *.creator.user
