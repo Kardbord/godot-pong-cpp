@@ -26,6 +26,7 @@ set("${PROJECT_NAME}_SRC"
   src/pong/goal_area.hpp
   src/pong/paddle.cpp
   src/pong/paddle.hpp
+  src/pong/side.hpp
   src/register_types.cpp
   src/register_types.hpp
 )

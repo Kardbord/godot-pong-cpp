@@ -19,9 +19,9 @@ namespace pong {
 
   auto Ball::get_speed() const -> double { return m_speed; }
 
-  auto Ball::serve(Vector2 const &spawn_pos, bool to_right) -> void {
+  auto Ball::serve(Vector2 const &spawn_pos, Side const to_side) -> void {
     set_position(spawn_pos);
-    set_velocity(Vector2(to_right ? get_speed() : -get_speed(), UtilityFunctions::randf_range(-150.0, 150.0)));
+    set_velocity(Vector2(to_side == Side::RIGHT ? get_speed() : -get_speed(), UtilityFunctions::randf_range(-150.0, 150.0)));
   }
 
   auto Ball::_physics_process(double const delta) -> void {
