@@ -18,8 +18,10 @@ set(GODOTCPP_API_VERSION "4.7")
 
 include_directories(src)
 set("${PROJECT_NAME}_SRC"
-  src/pong/register_types.cpp
-  src/pong/register_types.hpp
+  src/register_types.cpp
+  src/register_types.hpp
+  src/pong/ball.hpp
+  src/pong/ball.cpp
 )
 
 add_library(${PROJECT_NAME} SHARED "${${PROJECT_NAME}_SRC}")
