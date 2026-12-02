@@ -6,9 +6,9 @@
 #include <pong/paddle.hpp>
 
 namespace pong {
-  using namespace ::godot;
 
   auto Paddle::_bind_methods() -> void {
+    using namespace ::godot;
     ClassDB::bind_method(D_METHOD("get_speed"), &Paddle::get_speed);
     ClassDB::bind_method(D_METHOD("set_speed", "speed"), &Paddle::set_speed);
     ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "speed", PROPERTY_HINT_RANGE, "10.0,1000.0,10.0"), "set_speed", "get_speed");
@@ -32,6 +32,7 @@ namespace pong {
   auto Paddle::get_down_action() const -> godot::StringName { return m_down_action; }
 
   auto Paddle::_physics_process(double const delta) -> void {
+    using namespace ::godot;
     auto *p_input          = Input::get_singleton();
     double const direction = p_input->get_axis(m_up_action, m_down_action);
     move_and_collide(Vector2(0.0, direction * m_speed * delta));
