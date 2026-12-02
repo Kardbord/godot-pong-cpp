@@ -8,6 +8,9 @@ namespace pong {
 
   class Ball: public godot::CharacterBody2D {
     GDCLASS(Ball, godot::CharacterBody2D)
+
+  protected:
+    static auto _bind_methods() -> void;
   };
 
 } // namespace pong
