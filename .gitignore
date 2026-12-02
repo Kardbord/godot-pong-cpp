@@ -37,7 +37,7 @@ cache/
 *.pdb
 *.lib
 bin/*
-!bin/*.gdextension
+!bin/*.gdextension*
 *.config
 *.creator
 *.creator.user
