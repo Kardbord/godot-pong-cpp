@@ -20,16 +20,12 @@ include_directories(src)
 set("${PROJECT_NAME}_SRC"
   src/pong/ball.cpp
   src/pong/ball.hpp
-  src/pong/ball_spawn.cpp
-  src/pong/ball_spawn.hpp
   src/pong/court.cpp
   src/pong/court.hpp
   src/pong/goal_area.cpp
   src/pong/goal_area.hpp
   src/pong/paddle.cpp
   src/pong/paddle.hpp
-  src/pong/wall.cpp
-  src/pong/wall.hpp
   src/register_types.cpp
   src/register_types.hpp
 )
