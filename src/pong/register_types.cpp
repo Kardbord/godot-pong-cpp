@@ -2,7 +2,7 @@
 #include <godot_cpp/core/defs.hpp>
 #include <godot_cpp/godot.hpp>
 
-#include <pong/register_types.h>
+#include <pong/register_types.hpp>
 
 auto initialize_pong_module(::godot::ModuleInitializationLevel p_level)
     -> void {
