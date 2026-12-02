@@ -12,7 +12,7 @@ namespace pong {
   auto Ball::_bind_methods() -> void {
     ClassDB::bind_method(D_METHOD("get_speed"), &Ball::get_speed);
     ClassDB::bind_method(D_METHOD("set_speed", "speed"), &Ball::set_speed);
-    ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "speed", PROPERTY_HINT_RANGE, "0,20,0.01"), "set_speed", "get_speed");
+    ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "speed", PROPERTY_HINT_RANGE, "10.0,1000.0,10.0"), "set_speed", "get_speed");
   }
 
   auto Ball::set_speed(double const speed) -> void { m_speed = speed; }
