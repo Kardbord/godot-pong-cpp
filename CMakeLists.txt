@@ -76,7 +76,17 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
 )
 
 if(CMAKE_EXPORT_COMPILE_COMMANDS)
-  execute_process(
-    COMMAND ${CMAKE_COMMAND} -E create_symlink "${PROJECT_BINARY_DIR}/compile_commands.json" "${PROJECT_BINARY_DIR}/../compile_commands.json"
-  )
+  if(CMAKE_CROSSCOMPILING)
+    # A cross-compile database (e.g. mingw-w64 from Linux) is useless to an
+    # LSP running on the host: the driver and target differ and the target
+    # standard library headers are typically not resolvable, producing bogus
+    # errors (e.g. 'cstdint' file not found). Leave the existing LSP database
+    # untouched instead of clobbering it with this preset's flags.
+    message(STATUS "Skipping LSP compile_commands.json symlink (cross-compile preset)")
+  else()
+    # Symlink this preset's compile database into build/ so the LSP can find it.
+    execute_process(
+      COMMAND ${CMAKE_COMMAND} -E create_symlink "${PROJECT_BINARY_DIR}/compile_commands.json" "${PROJECT_BINARY_DIR}/../compile_commands.json"
+    )
+  endif()
 endif()
