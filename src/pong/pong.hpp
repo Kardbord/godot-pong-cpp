@@ -1,7 +1,6 @@
 #ifndef PONG_COURT_HPP
 #define PONG_COURT_HPP
 
-#include "pong/side.hpp"
 #include <godot_cpp/classes/label.hpp>
 #include <godot_cpp/classes/marker2d.hpp>
 #include <godot_cpp/classes/node.hpp>
@@ -9,11 +8,12 @@
 #include <godot_cpp/classes/wrapped.hpp>
 #include <godot_cpp/variant/node_path.hpp>
 #include <pong/ball.hpp>
+#include <pong/side.hpp>
 
 namespace pong {
 
-  class Court: public godot::Node2D {
-    GDCLASS(Court, godot::Node2D)
+  class Pong: public godot::Node2D {
+    GDCLASS(Pong, godot::Node2D)
 
   public:
     auto set_ball_path(godot::NodePath const &path) -> void;

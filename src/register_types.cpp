@@ -3,9 +3,9 @@
 #include <godot_cpp/core/defs.hpp>
 #include <godot_cpp/godot.hpp>
 #include <pong/ball.hpp>
-#include <pong/court.hpp>
 #include <pong/goal_area.hpp>
 #include <pong/paddle.hpp>
+#include <pong/pong.hpp>
 #include <register_types.hpp>
 
 auto initialize_pong_module(::godot::ModuleInitializationLevel p_level) -> void {
@@ -13,7 +13,7 @@ auto initialize_pong_module(::godot::ModuleInitializationLevel p_level) -> void 
     return;
   }
   GDREGISTER_CLASS(pong::Ball)
-  GDREGISTER_CLASS(pong::Court)
+  GDREGISTER_CLASS(pong::Pong)
   GDREGISTER_CLASS(pong::GoalArea)
   GDREGISTER_CLASS(pong::Paddle)
 }
