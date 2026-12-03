@@ -12,10 +12,10 @@ auto initialize_pong_module(::godot::ModuleInitializationLevel p_level) -> void 
   if (p_level != ::godot::MODULE_INITIALIZATION_LEVEL_SCENE) {
     return;
   }
-  GDREGISTER_CLASS(pong::Ball)
-  GDREGISTER_CLASS(pong::Pong)
-  GDREGISTER_CLASS(pong::GoalArea)
-  GDREGISTER_CLASS(pong::Paddle)
+  GDREGISTER_RUNTIME_CLASS(pong::Ball)
+  GDREGISTER_RUNTIME_CLASS(pong::Pong)
+  GDREGISTER_RUNTIME_CLASS(pong::GoalArea)
+  GDREGISTER_RUNTIME_CLASS(pong::Paddle)
 }
 
 auto uninitialize_pong_module(::godot::ModuleInitializationLevel p_level) -> void {

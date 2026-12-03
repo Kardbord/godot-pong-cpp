@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bwpc87ftnklp1"]
+
+[ext_resource type="PackedScene" uid="uid://ctutwbkyopj00" path="res://scenes/ball.tscn" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://csrcstqtsqu6n" path="res://scenes/wall.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://cx6b71piyigde" path="res://scenes/goal.tscn" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dfuq2307qki0b" path="res://scenes/paddle.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bl2mhfssck1d0" path="res://scenes/ball_spawn.tscn" id="5_lquwl"]
+
+[node name="Main" type="Node2D" unique_id=1136040038]
+
+[node name="Pong" type="Pong" parent="." unique_id=904842187]
+ball_path = NodePath("../Ball")
+ball_spawn_path = NodePath("../BallSpawn")
+left_score_label_path = NodePath("../PaddleLeft/LeftScoreboard")
+right_score_label_path = NodePath("../PaddleRight/RightScoreboard")
+
+[node name="Ball" parent="." unique_id=1142761269 instance=ExtResource("1_h2yge")]
+position = Vector2(576, 320)
+velocity = Vector2(400, 128.10567)
+
+[node name="WallTop" parent="." unique_id=925089351 instance=ExtResource("2_1bvp3")]
+position = Vector2(0, 664)
+
+[node name="WallBottom" parent="." unique_id=255230757 instance=ExtResource("2_1bvp3")]
+
+[node name="GoalRight" parent="." unique_id=1401911870 instance=ExtResource("3_lquwl")]
+side = 1
+position = Vector2(1120, 0)
+
+[node name="GoalLeft" parent="." unique_id=1875422023 instance=ExtResource("3_lquwl")]
+
+[node name="PaddleRight" parent="." unique_id=1566403542 instance=ExtResource("4_1bvp3")]
+up_action = &"right_paddle_up"
+down_action = &"right_paddle_down"
+position = Vector2(1088, 320)
+
+[node name="RightScoreboard" type="Label" parent="PaddleRight" unique_id=1646636848]
+offset_left = 8.0
+offset_top = -16.0
+offset_right = 32.0
+offset_bottom = 16.0
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PaddleLeft" parent="." unique_id=624405074 instance=ExtResource("4_1bvp3")]
+up_action = &"left_paddle_up"
+down_action = &"left_paddle_down"
+position = Vector2(64, 320)
+
+[node name="LeftScoreboard" type="Label" parent="PaddleLeft" unique_id=599472447]
+offset_left = -32.0
+offset_top = -16.0
+offset_right = -8.0
+offset_bottom = 15.0
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BallSpawn" parent="." unique_id=1226681406 instance=ExtResource("5_lquwl")]
+position = Vector2(576, 320)
+
+[connection signal="goal_scored" from="GoalRight" to="Pong" method="on_goal_scored"]
+[connection signal="goal_scored" from="GoalLeft" to="Pong" method="on_goal_scored"]
