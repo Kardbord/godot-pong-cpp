@@ -3,6 +3,7 @@
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/core/object.hpp>
 #include <godot_cpp/core/property_info.hpp>
+#include <pong/ball.hpp>
 #include <pong/goal_area.hpp>
 
 namespace pong {
@@ -23,7 +24,7 @@ namespace pong {
 
     ADD_SIGNAL(MethodInfo("goal_scored", PropertyInfo(Variant::INT, "side")));
 
-    ClassDB::bind_method(D_METHOD("_on_body_entered", "body"), &GoalArea::_on_body_entered);
+    ClassDB::bind_method(D_METHOD("on_body_entered", "body"), &GoalArea::on_body_entered);
   }
 
   auto GoalArea::set_side(Side const side) -> void { m_side = side; }
@@ -31,14 +32,14 @@ namespace pong {
 
   auto GoalArea::_ready() -> void {
     using ::godot::Callable;
-    this->connect("body_entered", Callable(this, "_on_body_entered"));
+    this->connect("body_entered", Callable(this, "on_body_entered"));
   }
 
-  auto GoalArea::_on_body_entered(godot::Node2D *body) -> void {
+  auto GoalArea::on_body_entered(godot::Node2D *body) -> void {
     using ::godot::CharacterBody2D;
     using ::godot::Object;
 
-    if (Object::cast_to<CharacterBody2D>(body) == nullptr) {
+    if (Object::cast_to<Ball>(body) == nullptr) {
       return;
     }
     emit_signal("goal_scored", m_side);

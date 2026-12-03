@@ -21,7 +21,7 @@ namespace pong {
     static auto _bind_methods() -> void;
 
   private:
-    auto _on_body_entered(godot::Node2D *body) -> void;
+    auto on_body_entered(godot::Node2D *body) -> void;
 
     Side m_side{PONG_SIDE_LEFT};
   };
