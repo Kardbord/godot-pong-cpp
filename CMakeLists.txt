@@ -9,6 +9,8 @@ project(pong
   HOMEPAGE_URL "https://github.com/Kardbord/godot-pong-cpp/tree/main"
 )
 
+file(TOUCH "${CMAKE_CURRENT_BINARY_DIR}/.gdignore")
+
 if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release CACHE "" STRING)
 endif()
